@@ -1,0 +1,1215 @@
+p{/* text property */
+ text-align: justify; /*right, center,
+ start, end, justify*/
+ font-weight: bold; /*bodlder, 100-900,
+ lighter, normal*/
+
+ font-family: 'Times New Roman', Times, serif;
+ line-height: normal; /*0%, Ovh, 0vw
+ 2.5,*/
+text-decoration:solid; /*dotted, solid, none
+ underline, overline, line-through, red underline
+ wavy overline, dotted line-through,*/
+ text-decoration:wavy red underline;
+ /* text-decoration-color:blue */
+ text-transform:capitalize; /*capitalize, uppercase,
+ lowercase, none */
+ text-decoration-color: white;
+ letter-spacing: normal; /*5px*/
+ }
+
+
+
+ 
+
+h1,h3{
+    color: red;
+}
+/* decendent selector */ 
+p a{
+    text-decoration: yellow line-through;
+}
+/* multiple selector */
+nav ul li a{
+    text-transform: uppercase;
+    color:purple
+}
+/* direct reache destination tag */
+nav a{
+    text-transform: lowercase;
+    color:purple
+}
+
+
+
+/* Adjacent sibling combinator
+just  immediete neighbour tag */
+p+h3{
+    text-decoration: wavy violet dashed;
+}
+
+
+
+/* chid combinator  just immediete neighbour
+div ke just baad wala tag  */
+div>input{
+    background-color: darkblue;
+}
+
+
+
+
+/* Attribute selector *
+
+<input type="text" placeholder="username">
+*/
+input[type="text"]{
+    color: red;
+}
+/*<input type="password" placeholder="password">*/
+input[type="password"]{
+    color:orange
+}
+input[type]{
+    background-color: grey;
+}
+
+/* <div class="box1">
+ <p>box ka paragraph</p>
+        </div>*/
+div[id="box1"] p{
+    color: green;
+}
+#box1 p{
+    color: orange;
+}
+
+
+
+/* pseudo class */
+/* (1):hover   (2):active    
+(3):checked => used for Radio btn
+(4):nth-of-type */
+
+h3:hover{
+    background-color:aqua;
+    color:black;
+}
+button:active{
+  background-color: aqua;
+}
+
+/*(3):checked => used for Radio btn*/
+
+/*<div class="box2">
+<input type="radio" id="yes" name="agreement">
+ <label for="yes">yes</label>
+
+<input type="radio" id="no" name="agreement">
+<label for="no">No</label>
+        </div>*/
+
+input[type="radio"]:checked +label{
+    color: red;
+}
+
+/*(4) :nth-of-type()  */
+.para :nth-of-type(2n){ 
+/*every (2n) paragraph ka bg color change ho jayega*/
+    background-color: pink;
+}
+.para :nth-of-type(3){
+    background-color: yellow;
+}
+
+/* pseudo elements */
+/* (1) ::first-letter  (2)::first-line
+(3)::selection (4)::after  */
+
+/* <h1>hello pseudo elements</h1>*/
+
+h1::first-letter{
+    color: red;
+}
+
+/*<p>Lorem ipsum dolor sit amet consectetur
+adipisicing elit. Ex exercitationem, optio 
+modi corporis dignissimos est! Eaque dolore 
+quidem optio, rem cum doloribus consectetur
+suscipit, iste enim numquam neque illum?</p>*/
+
+
+p::first-line{
+    color: pink;
+}
+
+/*text select karne par bg color changer ho jaye*/
+
+p::selection{
+    background-color: orange;
+}
+
+
+/* specificity */
+
+/* (id) > (class,atributes & value)  >(element & pseudo element)
+*/
+
+/* ! important */
+/* ! important lagane ke baad css ko in future 
+kabhi bhi change nahi kar sakte
+ */
+
+ h3{
+    background-color: green !important;
+ }
+
+
+
+ /* inheritance */
+
+ /* <div class="box3">this is box3
+        <p id="list">this is paragraph<ul>
+    <li>mango</li>
+    <li>banana</li>
+    <li>orange</li>
+        </ul></p> */
+
+ div{
+    background-color: orange;
+ }
+
+
+
+
+
+/* <div>
+
+      <form action="/action">
+
+<label for="">username</label>
+<input type="text" name="username" id="" 
+  placeholder="enter username">
+
+
+<label for="">password</label>
+<input type="password" name="password" 
+ placeholder="enter password">
+
+ <button>submit</button>
+
+        </form>
+
+ </div>*/
+
+
+
+ div{
+    background-color: yellow;
+}
+
+input{
+    background-color:inherit;
+}
+button{
+    background-color: inherit;
+}
+
+
+
+
+
+/* box model */
+div{
+    height: 200px;
+    width: 400px;
+    background-color:white;
+    border-width: 5px;
+    /* border-style: solid;dashed,dotted */
+    border-style: solid;
+    border-color: black;
+    /*border:  5px solid black*/
+
+
+    /* border slides */
+
+    /* (1) border-left: (2) border-right: 
+    (3) border-top:  (4) border-bottom: 
+ */
+
+ border-left-color: blue;
+ border-left-style: dashed;
+ border-top: 10px dotted rgb(0, 255, 98);
+ border-radius: 20px;
+ border-top-right-radius: 50px;
+/*padding: top right bottom left ;   T R B L
+(clockwise direction)
+*/
+padding: 25px 20px 15px 10px;
+margin:  35px 25px 30px 10px ;
+}
+
+
+
+
+
+/* //Relative property  em, % */
+
+h1{
+border: 5px solid black;
+/* width: 33%;  relative to the parent element
+ */
+width: 33%;
+}
+#outer{
+height: 400px; /*parent element size*/
+width: 400px;
+border: 5px solid black;
+margin: 50px;
+font-size: 20px;
+}
+#inner{
+height: 50px;
+width: 50px;
+border: 5px solid black;
+margin-left: 20%;  /*80px*/
+
+
+/* margin-left: 20%;  Relative to
+ the parent element size(height,width) */
+
+
+
+font-size: 2em;   /*40px*/
+
+
+/* font-size: 2em; Relative
+ to the parent font-size 
+ 
+ 2em=> double  of parent font-size
+ 0.5 em => half 
+ */
+
+
+ padding:2em;  /*   40*2 = 80px  */
+
+ /* padding:0.5em;  Relative to its font-size
+   */
+}
+
+
+/*<section>  this is section
+
+<div class="box1">this is box1
+<div class="box2">this is box 2
+ <div class="box3">this is box 3 
+
+</div>
+</div>
+</div>
+        </section>*/
+
+
+section{
+    font-size: 20px;
+}
+div{
+    font-size: 2em;  
+}
+/* 2em => double of just immediete
+     parent font-size
+     
+ box1=> 20*2= 40px
+ box2 => 40*2=80px
+ box3 => 80*2=160px */
+
+
+
+
+ /* root-em => rem */
+
+ 
+section{
+    font-size: 20px;
+}
+div{
+    font-size: 2rem;  
+}
+/* 2rem => double of just immediete
+     parent font-size
+
+ box1=> 20*2= 40px
+ box2 => 20*2=40px
+ box3 => 20*2=40px */
+
+
+
+ /*Transition property*/
+
+div{
+height: 100px;
+width: 100px;
+border: 5px solid black;
+margin: 0 auto;  
+
+/*box ko bouwer page
+ ke center me lane ke liye.*/
+    
+
+transition-duration: 2s ;
+transition-delay: 1s;
+transition-timing-function: linear;
+
+
+/*transition-timing-function: linear,ease-in,
+
+ease-in-out,step-start,steps(3),step-end;
+
+
+
+/*transition:   property name| duration| timing-function| delay; */
+
+ */
+transition: margin-top: 2s ease-in 1s;
+
+}
+div:hover{
+    margin-top: 400px;
+    background-color: red;
+}
+
+
+
+
+
+/*Transform property*/
+
+/*rotate, scale,skew ,translate */
+
+section{
+    margin-top: 10px;
+}
+div{
+    height: 100px;
+    width: 100px;
+    border:5px solid black;
+    margin: 0px auto;
+    margin-top:60px;
+    text-align: center;
+    font-size: 30px;
+}
+div:nth-of-type(2n){
+    
+    /*multiple of (2n) div ke liye*/
+    background-color: yellow;
+}
+
+div:nth-of-type(3n){ 
+
+    /*multiple of (3n) div ke liye*/
+    background-color: lightcyan
+    }
+
+
+/*Transform scale(x,y) */
+#box1{
+    transform: scale(2);
+    /* box1 has double size
+    compared to other boxes */
+
+/* x-axis=2
+y-axis=2
+     */}
+#box2{
+    transform: scale(2,0.5);
+    /* x-axis=2
+    y-axis=0.5 */
+}
+#box3{
+    transform: scale(0.5,2);
+    /* x-axis=0.5
+    y-axis=2 */
+}
+#box1{
+    transform: scalex(2);
+    
+/* x-axis=2 */
+}
+#box2{
+    transform: scaley(2);
+    /*  y-axis=2 */
+}
+
+
+
+
+
+/*Transform   translate(x,y) */
+#box1{
+   transform: translate(100px,50px); 
+}
+#box3{
+   transform: translatex(200px);
+}
+
+
+
+/*Transform   translatey(x,y) */
+#box1{
+    transform: translatex(100px);
+}
+#box2{
+    transform: translatex(-100px);
+    /* x-aixs =-100px negative-direction 
+      */}
+#box3{
+   transform: translatey(100px);
+}
+#box4{
+   transform: translatey(-100px); 
+   /* y-aixs =-100px negative-direction 
+      */}
+
+*Transform   skew(45deg) */
+#box1{
+   transform: skew(30deg);
+
+/* anti-clockwise tilt */
+
+}
+#box2{
+    transform: skew(-30deg);
+
+/* clockwise tilt */
+}
+
+
+
+      
+
+/* Box-shadow property */
+
+div{
+/*box-shadow: x-offset |y-offset | blur-radius |color ;
+ */}
+ 
+ div{
+    height: 100px;
+    width: 100px;
+    border: 5px solid black;
+    margin: 50px auto;
+    box-shadow: 5px 8px 9px red;
+ }
+
+
+
+ 
+ /* background images property */
+
+
+/* background-image: url("cow images.jpg");
+
+background-size:  contain, cover, auto */
+
+ div{
+    height: 300px;
+    width: 400px;
+    border: 2px solid black;
+    margin: 50px auto;
+    box-shadow: 5px 8px 9px rgb(48, 3, 3);
+    background-image: url("cow images.jpg");
+    background-size: cover;
+    color: white;
+    font-size: 50px;
+    text-align: center;
+
+
+/* contain=> Repeate the image
+cover=> crop the image;
+auto=>stretch the image; */
+
+ }
+
+ 
+/* project */
+
+
+/*<div class="card">
+    <img src="dog-images.jpg" alt="dog">
+    <div class="des">
+        <h3>dog</h3>
+        <p>data analyst</p>
+    </div>
+    </div>
+
+
+    <div class="card">
+        <img src="cow-images.jpg" alt="cow">
+        <div class="des">
+            <h3>cow</h3>
+            <p>software developer</p>
+        </div>
+    </div>*/
+
+
+.card{
+   width: 200px;
+   border: 5px solid black;
+   display: inline-block;
+   margin: 10px;
+   border-radius: 10px;
+   box-shadow: 0px 4px 8px black;
+   transition: 0.3s;
+}
+
+.card:hover{
+   box-shadow: 0px 8px 16px black;
+}
+
+img{
+   width: 100%;
+   border-radius: 10px 10px 0px 0px;
+}
+
+.des{
+   padding: 5px;
+}
+
+
+
+/*Position property*/
+
+/* position : static | relative | absolute | fixed */
+
+/* by default position => static  */
+div{
+    height:100px;
+    width:100px;
+    border:5px solid black;
+    display:inline-block;
+    vertical-align: top;
+       /* ⭐ FIX */
+    margin: 10px;
+}
+.box1{
+   position: relative;
+
+
+
+
+   /* position Relative to itself */
+   
+   top: 50px;
+   left: 5px;
+}
+
+
+
+
+/*Absolute position */
+.box1{
+   position: absolute;
+
+   /* position Relative to its just 
+   immediete parent element position  
+   or body tag position  or browser position */
+
+   top: 5px;
+   left: 300px;
+}
+
+
+/*Fixed position */
+
+.box1{
+   position: fixed;
+
+   /* position Relative to the initial
+    containing  block Or body tag position 
+    or browser position
+   */
+   top: 50px;
+   left: 300px;
+
+}
+
+/*smile face project */
+
+/*<body>
+   <div class="face">
+
+    <div class="mouth"></div>
+    
+    <div class="eyes">
+        <div class="left-eye"></div>
+        <div class="right-eye"></div>
+    </div>
+   </div> 
+</body>*/
+
+
+.face{
+   height: 400px;
+   width: 400px;
+   border: 5px solid black;
+   border-radius: 50%;
+}
+.mouth{
+   height: 70px;
+   width: 200px;
+   border: 5px solid black;
+   /*make semi-circle */
+   border-radius: 0px 0px 50px 50px;
+
+    /*top | right | bottom | left */
+
+    position: absolute;
+    top:250px;
+    left: 100px;
+}
+.left-eye,.right-eye{
+   height: 50px;
+   width: 50px;
+   border: 2px solid black;
+   border-radius: 50%;
+   display: inline-block;
+   position: absolute;
+   top:100px;
+   left: 100px;
+
+}
+.right-eye{
+      left: 250px;
+}
+
+
+/*flex-box */
+
+
+/*<body>
+   <h1>flex box plaground</h1>
+   <div id="container">
+    <div class="violet">violet</div>
+    <div class="indigo">indigo</div>
+    <div class="blue">blue</div>
+    <div class="green">green</div>
+    <div class="yellow">yellow</div>
+    <div class="orange">orange</div>
+    <div class="red">red</div>
+   </div>
+</body>*/
+
+
+h1{
+   text-align: center;
+}
+#container{
+   height: 300px;
+   width: 80%;
+   border: 5px solid black;
+   margin: 10px auto;
+   display: flex;
+
+   /* flex-direction: row |column | 
+   row-reverse | column-reverse; */
+
+   flex-direction: row;
+
+
+/*justify content */
+
+/*browser distribute the space between and 
+around the content item */
+
+justify-content: flex-start;
+
+/* justify-content: flex-start |flex-end |
+center | space-between |space-around |
+ space-evenly ;
+    */
+
+
+
+    /*flex-wrap */
+    /*flex item agar ek line se jyada 
+    space le rahe hai;
+
+    agar item ek line me nahi a rahe to 
+    multiple line me shift kar do
+    
+    item ki size ko compress mate karo 
+item size ko original hi rehane do    */
+
+
+
+flex-wrap:wrap;
+
+
+/*flex-wrap: wrap  | nowrap | wrap-reverse; */
+
+
+
+
+/*Align items */
+
+/*Distribute the item along the cross-axis */
+
+/* align-items: flex-start | flex-end |
+ center | baseline ; */
+
+ flex-wrap: wrap;
+ align-items: flex-start;
+
+
+
+ /*Align-content */
+ 
+ /*distribution of space between and around
+ content items along a flex-box cross-axis */
+
+ /* align-content: flex-start |flex-end | center
+ space-between | space-around | space-evenly
+  baseline ; */
+
+flex-wrap: wrap;
+align-content: flex-start;
+
+}
+#container div{
+   height: 100px;
+   width: 300px;
+   text-align: center;
+   font-size: 30px;
+   color: white;
+}
+
+.violet{
+   background-color: violet;
+/* Align-self */
+
+/*align an item along the cross-axis */
+
+/* it is similar to  "align-item"
+ but align-self has higher priority then align-item 
+ align-self > align-item
+
+
+/* align-self: flex-start | flex-end | center 
+ baseline; */
+
+
+ align-self: flex-start;
+
+ /*ye individual item par work karta hai */
+
+
+}
+.indigo{
+   background-color: indigo;
+}
+.blue{
+   background-color: blue;
+}
+.green{
+   background-color: green;
+}
+.yellow{
+   background-color: yellow;
+}
+.orange{
+   background-color: orange;
+}
+.red{
+   background-color: red;
+}
+
+
+.indigo{
+   background-color: indigo;
+   /*flex sizing */
+   /*flex-grow and flex-shrink */
+
+ /* flex-basis: 100px; */
+
+ flex-basis: 300px;
+ flex-grow: 2;
+ max-width: 400px;
+ flex-shrink: 2;
+}
+
+
+/* #container{
+   flex: flex-grow |flex-shrink | flex-basis;
+
+   flex: 2 2 100px;
+} */
+
+
+
+/* /Grid template */
+
+ /*to define the lines &track sizing */
+
+
+   /*grid-template-rows |  
+   grid-template-columns  */
+
+
+/*grid-template-rows: track_1  track_2  track_3;
+
+
+   /* grid-template-columns: repeat(3, 1fr);
+   gap: 10px; */
+
+
+/* grid-template-rows: 60px 60px 60px; */
+
+
+.container{
+   height: 400px;
+   width: 600px;
+   border: 5px solid black;
+
+   display: grid;
+   /* 👉 display: grid;
+      isse container GRID ban jata hai */
+
+   /* ================= ROWS ================= */
+
+grid-template-rows: 60px 60px 60px;
+   /* 👉 PURPOSE:
+      - grid ke andar HORIZONTAL lines (rows) banata hai
+      - yahan 3 rows ban rahi hain
+      - har row ki height = 60px
+      - items upar–niche ka layout control hota hai */
+
+
+/* grid-template-rows: repeat(count,1fr);
+
+[ 1fr => 1 fraction of 100% available space or 
+available width ]
+
+grid-template-rows: repeat(2 , 1fr )
+
+
+grid-template-rows : 1fr  1fr ;
+
+ */
+
+
+
+
+   /* ================= COLUMNS ================= */
+
+/*grid-template-columns: repeat(count,1fr)*/
+
+   grid-template-columns: repeat(3, 1fr);
+   /* 👉 PURPOSE:
+      - grid ke andar VERTICAL lines (columns) banata hai
+      - yahan 3 columns ban rahi hain
+      - 1fr ka matlab: available width ko equal parts me baant do
+      - items left–right ka layout control hota hai */
+
+
+
+
+   grid-template-columns: 100px 100px 100px;
+
+   grid-template-columns: repeat(3, 1fr);
+
+    grid-template-columns: auto; 
+    
+   /*ek colum ban jayega */
+
+    grid-template-columns: auto auto auto; 
+
+   /*3-colums  ban jayenge */
+ 
+
+
+   /* Grid gap */
+
+/* rows-gap :  10px;
+
+ column-gap: 20 px
+ 
+ grid-gap : row-gap |  column-gap
+
+*/
+
+row-gap: 20px;
+
+column-gap: 30px;
+
+grid-gap: 20px 30px;
+
+grid-gap: 20px;
+
+gap: 20px;
+   /* 👉 PURPOSE:
+      - rows aur columns ke beech space dena */
+
+
+
+
+}
+.item{
+   height: 60px;
+   width: 50px;
+   border: 5px solid black;
+   text-align: center;
+
+   /* ❗ center kaam kare isliye */
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+
+
+      /*Grid column */
+
+/* grid-column-start: line_number;
+
+grid-column-end: line_number;
+
+
+grid-column: start_col / end_col;
+
+ grid-column: start_col / span number; */
+
+
+
+h1{
+   text-align: center;
+}
+
+.container{
+   height: 400px;
+   width: 600px;
+   border: 5px solid black;
+
+   display: grid;
+
+   /* 3 rows */
+   grid-template-rows: repeat(3, 60px);
+
+   /* 3 equal columns */
+   grid-template-columns: repeat(3, 1fr);
+
+   /* space between items */
+   gap: 20px;
+}
+
+.item{
+   height: 60px;
+   width: 100%;
+   border: 5px solid black;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+/*grid column  */
+.one{
+   /*grid-column : start_col / end_col */
+
+   /* grid-column: 1 / 3; */
+
+   grid-column-start: 1;
+   grid-column-end: 3;
+
+
+/*grid-column: start_col / span  number_of_box */
+
+grid-column: 1 / span 2;
+/* col-1 to col-3 */
+}
+
+
+h1{
+   text-align: center;
+}
+
+/* ================= GRID CONTAINER ================= */
+.container{
+   height: 400px;
+   width: 600px;
+   border: 5px solid black;
+
+   display: grid;
+
+   /* 4 rows taaki row-span clearly dikhe */
+   grid-template-rows: repeat(4, 60px);
+
+   /* 3 equal columns */
+   grid-template-columns: repeat(3, 1fr);
+
+   gap: 20px;
+
+
+   /*grid properties */
+   
+/* horizontal direction  with 
+respect to grid cell => */ 
+
+/*justify-items:
+justify-self:
+
+
+vertical direction  with 
+respect to grid cell=> 
+
+align-items:
+align-self:
+
+
+place-items=>
+
+agar vertical & horizontal both same 
+alignment me chahiye to place-items: 
+ka use karo
+
+
+place-self:   */
+
+
+/* justify-items: start | end | center ; */
+justify-items: start;
+
+/* align-items: start | end | center; */
+
+align-items: start;
+  
+/* place-items: start | end |center; */
+place-items: start;
+
+
+}
+
+/* ================= GRID ITEMS ================= */
+.item{
+   height: 60px;
+   width: 100%;
+   border: 5px solid black;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+/* justify-self: start | end | center; */
+
+   justify-self: start;
+
+   /* align-self: start | end | center */
+   align-self: start;
+
+/* place-self: start | end | center; */
+
+place-self: start;
+
+
+}
+
+
+
+/*animation property */
+
+div{
+    height: 100px;
+    width: 100px;
+    border: 5px solid black;
+    text-align: center;
+    animation-name: tarun;
+    animation-duration: 2s;
+    animation-timing-function: ease-in;
+    animation-delay: 1s;
+    animation-iteration-count: infinite;
+
+    animation-direction: alternate;
+
+    /* animation-direction: alternate | normal|
+    reverse | alternate-reverse; */
+
+}
+
+/* (1) Animation name
+(2) animation-duration
+(3) animation-timing-function
+(4) animation-delay
+(5) animation-iteration-count
+(6) animation-direction */
+
+
+
+/*font-size animation */
+
+@keyframes tarun{
+    from{font-size:20px;}
+    to{font-size:40px;}
+}
+
+
+/*animation property */
+div{
+height: 100px;
+width: 100px;
+border: 5px solid black;
+text-align: center;
+animation: tarun 4s ease-in 1s infinite alternate;}
+/*(1) Animation name
+(2) animation-duration
+(3) animation-timing-function
+(4) animation-delay
+(5) animation-iteration-count
+(6) animation-direction */
+
+/*  background-color animation */
+@keyframes tarun{
+    0%{background-color: orange;}
+    50%{background-color: aqua;}
+    100%{background-color: green;}
+}
+
+
+
+
+/* Media Query */
+/* Make Responsive / Mobile Friendly Website */
+
+h1{
+    background-color: yellow;
+    border: 5px solid black;
+}
+
+.box1{
+    height: 100px;
+    width: 100px;
+    border: 5px solid black;
+}
+
+/* 👉 Jab screen width 400px se 900px ke beech ho */
+@media (min-width: 400px) and (max-width: 900px) {
+/*when width between (400px to 900px ) */
+    h1{background-color: red;color: white; }
+
+    .box1{background-color: blue;color: white;}
+}
+
+
+
+@media (max-width: 400px), (min-width: 900px) {
+/*when width upto <=400px and 
+when width more than >= 900px */
+    h1{background-color: red;color: white; }
+
+    .box1{background-color: blue;color: white;}
+}
+
+
+@media(orientation: landscape){
+h1{background-color: red; color: white;}
+.box1{background-color: purple; color: white;}
+}
+
